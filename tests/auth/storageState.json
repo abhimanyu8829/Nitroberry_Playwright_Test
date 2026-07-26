@@ -1,0 +1,65 @@
+{
+  "cookies": [
+    {
+      "name": "_vcrcs",
+      "value": "1.1783806880.3600.ODA0ZDRkOWYwZDhmYzk3ZTZlZjZiOGZjOGZmYTBiZTk=.55c65ac7b90a1b82fbb7163bf7e0a5f8",
+      "domain": "app.nitroberry.com",
+      "path": "/",
+      "expires": 1783810480.908654,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "nitroberry.csrf-token",
+      "value": "f2e5aac53539d6931197e841d50d1c82fb7c967f048eef9cee70bb6d0b7d9ac5%7Cc2c8c18157e04856e3314ef00aa5f233d5c64f58333c05f1dcea42d3a3fc6810",
+      "domain": ".nitroberry.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "nitroberry.callback-url",
+      "value": "https%3A%2F%2Fapp.nitroberry.com%2Flogin%3FcallbackUrl%3Dhttps%3A%2F%2Fcockpit.nitroberry.com%2Fdashboard",
+      "domain": ".nitroberry.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "socketToken",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDk1MmNjMWI4YTViZjA0ZTA2ZmZlZSIsImNvbXBhbnlJZCI6ImE4MTJjNWQ0LTU0YmYtNDZhYy1iNThjLThlMDMxODQzNTk5ZCIsImlhdCI6MTc4MzgwNjg4NCwiZXhwIjoxNzg0NDExNjg0fQ.CDGIOR-dfVPwhZ-WHbdpL59KPzfEk4uPQgBqsM9sqLQ",
+      "domain": ".nitroberry.com",
+      "path": "/",
+      "expires": 1784411684.750962,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "email",
+      "value": "admin%40nitroberry.com",
+      "domain": ".nitroberry.com",
+      "path": "/",
+      "expires": 1784411684.751021,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "nitroberry.session-token",
+      "value": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..cMQ4m5pVRKzZjdS1.0qLLWfhFHKoD7NNFgPghkJktnR18QPdLQ-Q8wXAIr0Dik_EZ_pZPMIqLSXWOLujiOoRowlkXAaKO6fDaAyIQeOonhXkBec00zR09NgjUM5EOIuIr6-htXvUycA0L79uxoJk9QdzFnfK38UY17C9ssaY9qqsooJqXo9_zgx97nSPNJbf7MMD8sSZxMosOtKkqgKFGeLdvQnLC7jmTedpYG3QS1RVPV5hrsTHOFFrzCtZUfp9K5sf_AeLY9Resjr46aQ4tqhC705g9NufVN4PLMkJOy7NLilVsqHkGmqvFSmHSR3eRHoHI3der6QkRUlnPTf6lf_H1zWmCeY1zUxCqD1gPVqrqOB9FYwzk-iEb3xDRGp0QaSgbIc7JOxDVYs3xBZKtpbTXK-5h4iAUuCMtSmudtYxrVvqMrkMx-ZsoyJUPqld1ypRlgLpYECXkROS0bbfkzDYQ7KNVtWoGFgPdmY29GOmOkzfw4oPNnc56A7oiCF8DPqoqS9BU9VVm78gmE60uNnXxvvJqiqUnK0HVQOLhJHza63xQ3YZetR9GhtMl1StjQdBMVLZVqnG_XR9aG081XdwP_P97WjMUFnLmb0xSY4UvrVcTfPZN3KwF6cNBrWEAiO1RODpgJ5S40BQVtA88Kpwd_WdWY5SzNKhsSOEA_oN5L4KgOnHJLgwEVNGi7ipRvJkFv3pv5zVgSbooX8ZF3bXPjaBfQ7RY7X0a3a6Ed42bBsKNW32L4v4EpmUhJqKxegm825TbPGhcq6rXCU-qXFZGntdRy3L2M8bPlMd9YEBxVsl7d9BfAWXGIAUD6f7pHvr2OlILAusT9DKQXNv-kvqsBR1RIjTMVhvkH6XnA9amCBu7Pe0dWF36uBEJdqowGIHPIC__L17ZGmVYbdjQybFftT_2D_G-eFlCypFaFvyIqaly3QPQrN4X1NzU80Xinfaqxa4FO1w4lU0ptqumDhyadPu0UCL71aZHCvaBaCKTytWT9JC_zxvpQcDygUEd-8RLjXyMdHI12eD4umwgeoC_62Ja2QHkglqPTOh9HS4qsyKqPrtk11QR88P6-9OngX9MtdS6dj2tKYO6bL2WxOpCLq7cb8ewzsCho5P316mE9cF8f_VAJeUPUF-HNhgNc6bMVWAY2NlKvFVDLoq4N2QU6E-7vcoOfStr7X-n0plRnorJIQ4ycqoG0OfrvBSPcu86vRYaLhsd1Cw6lnJHLUvp6EOOcIIUVSipuCkZITqDY1vaZg7Ce7sr8EgkEoA17QvKcptqx-KS6gVWslsC_DOLHszHwROCiQu0oZBLbHcwww5K6_wxAIZihDVnK0t-NrV-dg.4mL3wsFyS1NYavrz1d_YtQ",
+      "domain": ".nitroberry.com",
+      "path": "/",
+      "expires": 1784411685.07491,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    }
+  ],
+  "origins": []
+}
