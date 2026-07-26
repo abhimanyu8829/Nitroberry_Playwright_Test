@@ -1,71 +1,70 @@
 # NitroBerry Playwright Tests
 
-This repository contains two related Playwright test suites:
+This repository contains the current NitroBerry Playwright automation for the Cockpit portal and a separate CRM test suite.
 
-- `tests/` — Cockpit application end-to-end tests for the NitroBerry cockpit admin portal.
-- `CRM_tests/tests/` — CRM application sanity tests for the NitroBerry CRM product.
+## What’s in this repository
 
-## Getting Started
+- `playwright.config.ts` — root Playwright config for the Cockpit test suite.
+- `package.json` — root package setup and Playwright dev dependency.
+- `tests/` — Cockpit end-to-end tests for NitroBerry admin features.
+- `CRM_tests/` — separate CRM test suite with its own Playwright config and dependencies.
+- `.gitignore` — excludes generated folders like `node_modules`, Playwright reports, and test artifacts.
 
-### 1. Clone or update the repository
+## Quick Setup
+
+1. Pull the latest repo:
 
 ```bash
 git pull
 ```
 
-### 2. Install dependencies
-
-At the repository root:
+2. Install the root dependencies:
 
 ```bash
 npm install
 ```
 
-If you will run the CRM suite, also install dependencies in the CRM folder:
-
-```bash
-cd CRM_tests
-npm install
-cd ..
-```
-
-### 3. Install Playwright browsers
+3. Install Playwright browsers:
 
 ```bash
 npx playwright install
 ```
 
-### 4. Run tests
-
-#### Run the Cockpit suite
-
-From the repository root:
+4. Run the Cockpit test suite:
 
 ```bash
 npx playwright test
 ```
 
-This executes the `setup` project first, which logs in and generates `tests/auth/storageState.json`, then runs the browser tests using that storage state.
-
-#### Run only the setup step
+### Run just the login setup step
 
 ```bash
 npx playwright test --project=setup
 ```
 
-#### Run the CRM suite
+### Run a single spec file
+
+```bash
+npx playwright test tests/dashboard.spec.ts
+```
+
+### Run the CRM suite
 
 ```bash
 cd CRM_tests
+npm install
+npx playwright install
 npx playwright test
 ```
 
-## Repository Structure
+## Current Repository Structure
 
 ```text
-/README.md
-/package.json
-/playwright.config.ts
+README.md
+.gitignore
+package.json
+package-lock.json
+playwright.config.ts
 /tests/
   auth/login.setup.ts
   auth/storageState.json
@@ -73,12 +72,14 @@ npx playwright test
   company.spec.ts
   dashboard.spec.ts
   department.spec.ts
+  example.spec.ts
   navigation.spec.ts
   roles.spec.ts
   user.spec.ts
-  example.spec.ts
+  files.zip
 /CRM_tests/
   package.json
+  package-lock.json
   playwright.config.ts
   tests/
     auth/login.setup.ts
@@ -89,23 +90,33 @@ npx playwright test
     leads.spec.ts
 ```
 
-## What Each Test File Covers
+## How this repo is wired
+
+- The root `playwright.config.ts` defines two projects: `setup` and `chromium`.
+- `setup` runs `tests/auth/login.setup.ts` to log in and create `tests/auth/storageState.json`.
+- The `chromium` project uses that stored login state for all other root tests.
+- The CRM tests in `CRM_tests/` are separate and also use a login setup step.
+
+## What each root test file covers
 
 ### `tests/auth/login.setup.ts`
-- Logs into the Cockpit admin portal at `https://app.nitroberry.com/login?callbackUrl=https://cockpit.nitroberry.com/dashboard`.
-- Uses valid admin credentials and saves browser storage state for later tests.
+- Logs into the Cockpit portal at `https://app.nitroberry.com/login?callbackUrl=https://cockpit.nitroberry.com/dashboard`.
+- Uses the configured login credentials and saves the authenticated browser state.
 
 ### `tests/dashboard.spec.ts`
-- Verifies the Cockpit dashboard loads correctly.
-- Confirms primary dashboard cards and status sections are visible:
-  - TOTAL USERS
-  - ORGANISATION STRUCTURE
-  - Departments, Job Titles, Groups, Roles
-  - Holidays, Company Shifts, Office Locations
-  - User avatar/top bar presence
+- Verifies the Cockpit dashboard loads.
+- Checks dashboard widgets and summary cards for:
+  - total users
+  - active/inactive counts
+  - organisation structure
+  - departments and job titles
+  - groups and roles
+  - holidays and shift summaries
+  - office locations
+  - user avatar/top bar visibility
 
 ### `tests/navigation.spec.ts`
-- Verifies the sidebar navigation links work for the main cockpit pages, including:
+- Verifies sidebar links navigate correctly to key Cockpit pages:
   - Dashboard
   - Company
   - Facility
@@ -123,56 +134,60 @@ npx playwright test
   - My Permissions
 
 ### `tests/company.spec.ts`
-- Verifies the Company page loads and displays company details.
-- Verifies the Facility page loads and the facility/site section is visible.
-- Verifies the Subscription page loads and shows plan/subscription content.
+- Verifies the Company page loads and shows company details.
+- Verifies the Facility page loads and shows site/facility content.
+- Verifies the Subscription page loads and shows plan/subscription information.
 
 ### `tests/audit-analytics.spec.ts`
 - Verifies the Storage page loads.
 - Verifies the Support page loads.
-- Verifies the Announcements page loads and shows either content or an empty state.
-- Verifies the Audit Log page loads and displays entries or filtering controls.
-- Verifies the Usage Analytics page loads and shows chart/metric content.
+- Verifies the Announcements page loads and shows content or an empty state.
+- Verifies the Audit Log page loads and displays entries and filters.
+- Verifies the Usage Analytics page loads and shows charts or metric cards.
 
 ### `tests/department.spec.ts`
-- Verifies the Job Title page loads, displays a list, and has a create button.
-- Verifies the Department page loads, displays a list, and has a create button.
+- Verifies the Job Title page loads and displays the job title list.
+- Verifies the Job Title page has a create/add button.
+- Verifies the Department page loads and displays the department list.
+- Verifies the Department page has a create/add button.
 
 ### `tests/roles.spec.ts`
-- Verifies the Roles & Permissions page loads, displays roles, and has a create button.
-- Verifies clicking a role opens a detail view or selects a role row.
-- Verifies the My Permissions page loads and shows permissions content.
+- Verifies the Roles & Permissions page loads and displays roles.
+- Verifies the Roles page includes a create/add button.
+- Verifies clicking a role opens details or selects a row.
+- Verifies the My Permissions page loads and shows permission details.
 
 ### `tests/user.spec.ts`
 - Verifies the User page loads and displays a user list or table.
-- Verifies the page has an add/invite user button.
-- Verifies the Group page loads and displays either a group list or empty state.
-- Verifies the page has a create group button.
+- Verifies the User page has an add/invite user button.
+- Verifies the Group page loads and displays a group list or an empty state.
+- Verifies the Group page has a create/add button.
 
 ### `tests/example.spec.ts`
-- A sample Playwright smoke test against `https://playwright.dev/`.
-- Useful as a quick sanity check that Playwright is installed and running.
+- A sample Playwright smoke test that verifies Playwright itself is working.
+- Navigates to `https://playwright.dev/` and checks title and install link behavior.
 
-## CRM Suite Coverage
+## CRM test suite coverage
 
 ### `CRM_tests/tests/auth/login.setup.ts`
 - Logs into the CRM portal at `https://app.nitroberry.com/login?callbackUrl=https://crm.nitroberry.com/dashboard`.
-- Uses CRM credentials and saves `CRM_tests/tests/auth/storageState.json`.
+- Saves authenticated storage state to `CRM_tests/tests/auth/storageState.json`.
 
 ### `CRM_tests/tests/accounts.spec.ts`
-- Covers CRM Accounts page navigation and basic account creation UI flow.
+- Covers the CRM Accounts page and basic account UI flow.
 
 ### `CRM_tests/tests/contacts.spec.ts`
-- Covers CRM Contacts page navigation and contact creation form fields.
+- Covers the CRM Contacts page and contact entry fields.
 
 ### `CRM_tests/tests/deals.spec.ts`
-- Covers CRM Deals page navigation and deals listing.
+- Covers the CRM Deals page and listing behavior.
 
 ### `CRM_tests/tests/leads.spec.ts`
-- Covers CRM Leads page navigation and lead creation form fields.
+- Covers the CRM Leads page and lead entry fields.
 
 ## Notes
 
-- The Playwright config uses a desktop Chrome browser profile and specific launch options to reduce anti-bot detection.
-- If tests fail due to login state, rerun the setup project to refresh `storageState.json`.
-- For a fresh machine, always run `npx playwright install` after `npm install`.
+- There is no `test` script in the root `package.json`; use `npx playwright test`.
+- If login state becomes invalid, rerun `npx playwright test --project=setup`.
+- The `.gitignore` already excludes `node_modules`, Playwright reports, and test artifacts.
+- Keep `tests/auth/storageState.json` under version control only if you want stable test credentials in this repo.
