@@ -30,6 +30,28 @@ npm install
 npx playwright install
 ```
 
+## Test counts
+
+- Root Cockpit test cases: `63`
+- CRM test cases: `16`
+- Total test cases in this repository: `79`
+
+## Run tests
+
+### Run the Cockpit suite
+
+From the repository root:
+
+```bash
+npx playwright test
+```
+
+3. Install Playwright browsers:
+
+```bash
+npx playwright install
+```
+
 4. Run the Cockpit test suite:
 
 ```bash
