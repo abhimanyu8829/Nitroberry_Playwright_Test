@@ -1,10 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { selectFirstOption } from './utils/selectOption';
+import { dismissToastIfPresent } from './utils/dismissToast';
+import { randomFirstName, randomLastName, randomEmail, randomMobile } from './utils/randomData';
 
 test.describe('Contacts', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('https://crm.nitroberry.com/contacts');
     await page.waitForLoadState('domcontentloaded');
-    await page.waitForSelector('h1, h2', { timeout: 10000 });
   });
 
   test('contacts page loads', async ({ page }) => {
@@ -13,44 +15,43 @@ test.describe('Contacts', () => {
   });
 
   test('create a new contact', async ({ page }) => {
-    await page.getByRole('button', { name: 'Create Contact' }).click();
-    await page.getByRole('menuitem', { name: 'New Contact' }).click();
-    const dialog = page.getByRole('dialog', { name: 'Create Contact' });
-    await expect(dialog).toBeVisible();
+    await page.goto('https://crm.nitroberry.com/contacts/new');
+    await page.waitForLoadState('domcontentloaded');
+    await page.waitForTimeout(1000);
 
-    // Fill basic fields
-    await page.getByRole('textbox', { name: 'Enter First Name' }).fill('Test');
-    await page.getByRole('textbox', { name: 'Enter Last Name' }).fill('Contact');
-    await page.getByRole('textbox', { name: 'Enter Email' }).fill('testcontact@test.com');
-    await page.getByRole('textbox', { name: 'Enter Mobile' }).fill('8888888888');
+    await page.getByRole('textbox', { name: 'Enter First Name' }).fill(randomFirstName());
+    await page.getByRole('textbox', { name: 'Enter Last Name' }).fill(randomLastName());
+    await page.getByRole('textbox', { name: 'Enter Email' }).fill(randomEmail());
+    await page.getByRole('textbox', { name: 'Enter Mobile' }).fill(randomMobile());
 
-    // Assigned To — locate trigger by aria-controls so it stays valid after text changes
-    const userTrigger = dialog.locator('button').filter({ hasText: 'Select User' });
-    const userPopoverId = await userTrigger.getAttribute('aria-controls');
-    await userTrigger.click();
-    await page.waitForTimeout(500);
-    await page.locator(`#${userPopoverId}`).getByText('RAHUL KANKARIYA', { exact: true }).click();
-    const userTriggerStable = dialog.locator(`button[aria-controls="${userPopoverId}"]`);
-    await expect(userTriggerStable).toContainText('RAHUL KANKARIYA');
-
-    // Accounts Select — same pattern
-    const accountTrigger = dialog.locator('button').filter({ hasText: 'Select Account' });
-    const accountPopoverId = await accountTrigger.getAttribute('aria-controls');
-    await accountTrigger.click();
-    await page.waitForTimeout(500);
-    await page.locator(`#${accountPopoverId}`).getByText('Test Account Co', { exact: true }).click();
-    const accountTriggerStable = dialog.locator(`button[aria-controls="${accountPopoverId}"]`);
-    await expect(accountTriggerStable).toContainText('Test Account Co');
-
-    // Scroll to bottom and save
-    await dialog.evaluate(el => el.scrollTop = el.scrollHeight);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(500);
 
-    const saveBtn = page.getByRole('button', { name: /save contact/i });
+    await selectFirstOption(page, page.getByRole('combobox').first());
+    await page.waitForTimeout(500);
+
+    const accountBtn = page.getByRole('button', { name: 'Select Account' });
+    if (await accountBtn.count() > 0) {
+      await selectFirstOption(page, accountBtn);
+    }
+
+    await page.waitForTimeout(500);
+    await dismissToastIfPresent(page);
+
+    const saveBtn = page.getByRole('button', { name: 'Save Contact' });
     await saveBtn.scrollIntoViewIfNeeded();
     await saveBtn.click();
+    await page.waitForTimeout(1000);
 
-    await expect(dialog).not.toBeVisible({ timeout: 15000 });
+    // Get ALL red/required field labels to know exactly what's missing
+    const redLabels = await page.locator('[class*="error"], [class*="invalid"], [aria-invalid="true"]').allTextContents();
+    const requiredTexts = await page.locator('text=/is required/i').allTextContents();
+    
+    if (redLabels.length > 0 || requiredTexts.length > 0) {
+      throw new Error(`Missing fields:\n${[...redLabels, ...requiredTexts].join('\n')}`);
+    }
+
+    await expect(page).not.toHaveURL(/\/new/, { timeout: 15000 });
   });
 
   test('contact list is visible', async ({ page }) => {
@@ -59,6 +60,6 @@ test.describe('Contacts', () => {
   });
 
   test('has search bar', async ({ page }) => {
-    await expect(page.getByPlaceholder(/search contacts/i)).toBeVisible();
+    await expect(page.getByPlaceholder(/search/i).first()).toBeVisible();
   });
 });

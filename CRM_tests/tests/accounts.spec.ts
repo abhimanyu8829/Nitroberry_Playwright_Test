@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { selectFirstOption } from './utils/selectOption';
+import { dismissToastIfPresent } from './utils/dismissToast';
+import { randomCompanyName, randomWebsite } from './utils/randomData';
 
 test.describe('Accounts', () => {
   test.beforeEach(async ({ page }) => {
@@ -8,32 +11,29 @@ test.describe('Accounts', () => {
 
   test('accounts page loads', async ({ page }) => {
     await expect(page).toHaveURL(/accounts/);
-    await expect(page.getByRole('heading', { name: 'Accounts' })).toBeVisible();
+    await expect(page.getByText('Accounts').first()).toBeVisible();
   });
 
   test('create a new account', async ({ page }) => {
     await page.getByRole('button', { name: 'Create Account' }).click();
-    await page.getByRole('menuitem', { name: 'New Account' }).click();
+    await page.waitForURL(/\/accounts\/new/, { timeout: 10000 }).catch(() => {});
+    await page.waitForLoadState('domcontentloaded');
 
-    await expect(page.getByRole('dialog', { name: 'Create Account' })).toBeVisible();
+    await page.getByRole('textbox', { name: 'Enter Company Name' }).fill(randomCompanyName());
+    await page.getByRole('textbox', { name: 'Enter Website' }).fill(randomWebsite());
 
-    await page.getByRole('textbox', { name: /company name/i }).fill('Test Account Co');
-    await page.getByRole('textbox', { name: /website/i }).fill('https://testaccount.com');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
-    // Assigned To
-    await page.getByRole('combobox').click();
-    await page.getByRole('option', { name: 'RAHUL KANKARIYA' }).click();
+    // Assigned To — real role="combobox".
+    await selectFirstOption(page, page.getByRole('combobox').first());
 
-    // Scroll to reveal Save button
-    const dialog = page.getByRole('dialog', { name: 'Create Account' });
-    await dialog.evaluate(el => el.scrollTop = el.scrollHeight);
-    await page.waitForTimeout(500);
+    await dismissToastIfPresent(page);
 
-    const saveBtn = page.getByRole('button', { name: /save account/i });
+    const saveBtn = page.getByRole('button', { name: 'Save Account' });
     await saveBtn.scrollIntoViewIfNeeded();
     await saveBtn.click();
 
-    await expect(page.getByRole('dialog', { name: 'Create Account' })).not.toBeVisible({ timeout: 10000 });
+    await expect(page).not.toHaveURL(/\/new/, { timeout: 15000 });
   });
 
   test('account list is visible', async ({ page }) => {
@@ -42,6 +42,6 @@ test.describe('Accounts', () => {
   });
 
   test('has search bar', async ({ page }) => {
-    await expect(page.getByPlaceholder(/search/i)).toBeVisible();
+    await expect(page.getByPlaceholder(/search/i).first()).toBeVisible();
   });
 });

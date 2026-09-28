@@ -19,7 +19,7 @@ setup('authenticate as CRM user', async ({ page }) => {
     .or(page.locator('input[type="email"]'));
 
   await emailField.first().waitFor({ state: 'visible', timeout: 20000 });
-  await emailField.first().fill('rahul@kankariya.in');
+  await emailField.first().fill('rahul@kankariya.com');
 
   const passwordField = page
     .getByRole('textbox', { name: 'Password' })
